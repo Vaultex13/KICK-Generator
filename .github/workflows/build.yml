@@ -1,0 +1,17 @@
+name: Construire PVC Generator (Windows)
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurer
+        run: cmake -B build -A x64
+      - name: Compiler
+        run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PVCGenerator-Windows
+          path: build/PVCGenerator_artefacts/Release/VST3/
